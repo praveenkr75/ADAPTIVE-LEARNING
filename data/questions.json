@@ -1,0 +1,809 @@
+{
+  "subjects": [
+    {
+      "name": "Python Programming",
+      "description": "Core Python syntax, data structures, functions, and object-oriented design.",
+      "icon": "🐍",
+      "topics": [
+        "Variables & Data Types",
+        "Control Flow & Functions",
+        "Data Structures",
+        "Object-Oriented Programming"
+      ]
+    },
+    {
+      "name": "Mathematics",
+      "description": "Foundational linear algebra, calculus, probability, and discrete structures for AI.",
+      "icon": "📐",
+      "topics": [
+        "Linear Algebra",
+        "Calculus",
+        "Probability & Statistics",
+        "Discrete Mathematics"
+      ]
+    },
+    {
+      "name": "Machine Learning",
+      "description": "Supervised and unsupervised learning, neural networks, and model evaluation.",
+      "icon": "🤖",
+      "topics": [
+        "Supervised Learning",
+        "Unsupervised Learning",
+        "Neural Networks",
+        "Model Evaluation & Regularization"
+      ]
+    },
+    {
+      "name": "Computer Science",
+      "description": "Algorithms, graphs, operating systems, and relational database fundamentals.",
+      "icon": "💻",
+      "topics": [
+        "Algorithms & Complexity",
+        "Data Structures & Graphs",
+        "Operating Systems",
+        "Databases & SQL"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "subject": "Python Programming",
+      "topic": "Variables & Data Types",
+      "difficulty": "Easy",
+      "question_text": "Which Python data type is immutable?",
+      "options": ["list", "dict", "tuple", "set"],
+      "correct_answer": "tuple",
+      "explanation": "Tuples cannot be modified after creation, whereas lists, dicts, and sets are mutable."
+    },
+    {
+      "subject": "Python Programming",
+      "topic": "Variables & Data Types",
+      "difficulty": "Easy",
+      "question_text": "What is the result of `type(3 / 2)` in Python 3?",
+      "options": ["<class 'int'>", "<class 'float'>", "<class 'decimal'>", "<class 'complex'>"],
+      "correct_answer": "<class 'float'>",
+      "explanation": "The single-slash `/` operator performs true division in Python 3, always returning a `float`."
+    },
+    {
+      "subject": "Python Programming",
+      "topic": "Variables & Data Types",
+      "difficulty": "Medium",
+      "question_text": "What does `bool('False')` evaluate to in Python?",
+      "options": ["False", "True", "None", "Raises ValueError"],
+      "correct_answer": "True",
+      "explanation": "Any non-empty string in Python is truthy, regardless of its text content."
+    },
+    {
+      "subject": "Python Programming",
+      "topic": "Variables & Data Types",
+      "difficulty": "Hard",
+      "question_text": "Why does `a = [1, 2]; b = a; b += [3]` also modify `a`, whereas `b = b + [3]` does not?",
+      "options": [
+        "`+=` calls `__iadd__` which mutates the list in place, while `+` creates a new list object",
+        "`+` mutates the list in place, while `+=` always deep-copies the list",
+        "Python treats `+=` as a syntax alias for `copy.deepcopy`",
+        "Lists are immutable under `+` but global under `+=`"
+      ],
+      "correct_answer": "`+=` calls `__iadd__` which mutates the list in place, while `+` creates a new list object",
+      "explanation": "For mutable sequences like `list`, `+=` invokes `__iadd__`, modifying the existing object in place so all aliases reflect the change."
+    },
+    {
+      "subject": "Python Programming",
+      "topic": "Control Flow & Functions",
+      "difficulty": "Easy",
+      "question_text": "Which keyword is used to define an anonymous inline function in Python?",
+      "options": ["def", "func", "lambda", "inline"],
+      "correct_answer": "lambda",
+      "explanation": "The `lambda` keyword creates small anonymous functions with a single expression."
+    },
+    {
+      "subject": "Python Programming",
+      "topic": "Control Flow & Functions",
+      "difficulty": "Medium",
+      "question_text": "What is a common pitfall when using `def f(x, items=[]):` in Python?",
+      "options": [
+        "Default mutable arguments are evaluated once at function definition time and shared across calls",
+        "Empty lists cannot be passed as default arguments in Python 3",
+        "The function automatically becomes a generator",
+        "The argument `items` becomes read-only"
+      ],
+      "correct_answer": "Default mutable arguments are evaluated once at function definition time and shared across calls",
+      "explanation": "Default argument values are bound once when `def` executes, so mutating a default list persists across future calls."
+    },
+    {
+      "subject": "Python Programming",
+      "topic": "Control Flow & Functions",
+      "difficulty": "Medium",
+      "question_text": "When does the `else` block of a Python `for` loop execute?",
+      "options": [
+        "Only if the loop raises an exception",
+        "Only if the loop completes without encountering a `break` statement",
+        "Every time an `if` inside the loop is False",
+        "Only when the iterable is empty"
+      ],
+      "correct_answer": "Only if the loop completes without encountering a `break` statement",
+      "explanation": "A `for ... else` clause runs after the iterable is exhausted, unless the loop was exited early via `break`."
+    },
+    {
+      "subject": "Python Programming",
+      "topic": "Control Flow & Functions",
+      "difficulty": "Hard",
+      "question_text": "What does `@functools.wraps(func)` accomplish inside a Python decorator?",
+      "options": [
+        "It caches the return values of `func` using an LRU cache",
+        "It copies metadata such as `__name__` and `__doc__` from `func` to the wrapper function",
+        "It enforces static type annotations on `func` at runtime",
+        "It automatically vectorizes `func` across NumPy arrays"
+      ],
+      "correct_answer": "It copies metadata such as `__name__` and `__doc__` from `func` to the wrapper function",
+      "explanation": "`functools.wraps` updates the wrapper function with `__name__`, `__doc__`, `__annotations__`, and `__wrapped__` from the original function."
+    },
+    {
+      "subject": "Python Programming",
+      "topic": "Data Structures",
+      "difficulty": "Easy",
+      "question_text": "What is the average time complexity of looking up a key in a Python `dict`?",
+      "options": ["O(1)", "O(log n)", "O(n)", "O(n log n)"],
+      "correct_answer": "O(1)",
+      "explanation": "Python dictionaries are implemented as hash tables, giving O(1) average-case lookup."
+    },
+    {
+      "subject": "Python Programming",
+      "topic": "Data Structures",
+      "difficulty": "Medium",
+      "question_text": "What does `[x**2 for x in range(5) if x % 2 == 0]` produce?",
+      "options": ["[0, 4, 16]", "[1, 9]", "[0, 1, 4, 9, 16]", "[4, 16]"],
+      "correct_answer": "[0, 4, 16]",
+      "explanation": "Even numbers in `range(5)` are 0, 2, and 4; their squares are 0, 4, and 16."
+    },
+    {
+      "subject": "Python Programming",
+      "topic": "Data Structures",
+      "difficulty": "Medium",
+      "question_text": "Which standard library container is optimized for O(1) appends and pops from both ends?",
+      "options": ["list", "collections.deque", "heapq", "array.array"],
+      "correct_answer": "collections.deque",
+      "explanation": "`collections.deque` is implemented as a doubly linked list of blocks, supporting O(1) `appendleft` and `popleft`."
+    },
+    {
+      "subject": "Python Programming",
+      "topic": "Data Structures",
+      "difficulty": "Hard",
+      "question_text": "Which property must an object satisfy to be used as a Python `dict` key or `set` element?",
+      "options": [
+        "It must inherit from `tuple`",
+        "It must be hashable (implement `__hash__` consistently with `__eq__`)",
+        "It must implement `__lt__` for sorting",
+        "It must be smaller than 64 bytes"
+      ],
+      "correct_answer": "It must be hashable (implement `__hash__` consistently with `__eq__`)",
+      "explanation": "Dictionary keys and set elements require a hash value that stays constant during their lifetime and matches equality (`a == b` implies `hash(a) == hash(b)`)."
+    },
+    {
+      "subject": "Python Programming",
+      "topic": "Object-Oriented Programming",
+      "difficulty": "Easy",
+      "question_text": "Which special method initializes a newly created object's attributes in a Python class?",
+      "options": ["__start__", "__init__", "__create__", "__call__"],
+      "correct_answer": "__init__",
+      "explanation": "`__init__` is the initializer method invoked after `__new__` creates the instance."
+    },
+    {
+      "subject": "Python Programming",
+      "topic": "Object-Oriented Programming",
+      "difficulty": "Medium",
+      "question_text": "What is the primary purpose of `super()` inside a subclass method?",
+      "options": [
+        "To create a singleton instance of the class",
+        "To delegate method calls along the Method Resolution Order (MRO) to parent classes",
+        "To mark a method as private",
+        "To convert a class method into a static method"
+      ],
+      "correct_answer": "To delegate method calls along the Method Resolution Order (MRO) to parent classes",
+      "explanation": "`super()` returns a proxy object that delegates method resolution cooperatively according to the class's MRO."
+    },
+    {
+      "subject": "Python Programming",
+      "topic": "Object-Oriented Programming",
+      "difficulty": "Hard",
+      "question_text": "Which algorithm does Python use to compute the Method Resolution Order (MRO) in multiple inheritance?",
+      "options": [
+        "Depth-First Search",
+        "C3 Linearization",
+        "Dijkstra's Shortest Path",
+        "Breadth-First Topological Sort"
+      ],
+      "correct_answer": "C3 Linearization",
+      "explanation": "Python computes class MRO using C3 superclass linearization, preserving local precedence order and monotonicity."
+    },
+    {
+      "subject": "Python Programming",
+      "topic": "Object-Oriented Programming",
+      "difficulty": "Hard",
+      "question_text": "What does `__slots__ = ('x', 'y')` do on a Python class?",
+      "options": [
+        "Makes instances immutable automatically",
+        "Suppresses per-instance `__dict__` creation to reduce memory overhead and restrict attributes",
+        "Forces all subclasses to implement `x` and `y` methods",
+        "Enables automatic JSON serialization"
+      ],
+      "correct_answer": "Suppresses per-instance `__dict__` creation to reduce memory overhead and restrict attributes",
+      "explanation": "`__slots__` reserves fixed space for specified attributes instead of creating a dynamic `__dict__` per instance."
+    },
+
+    {
+      "subject": "Mathematics",
+      "topic": "Linear Algebra",
+      "difficulty": "Easy",
+      "question_text": "What is the dot product of vectors `[1, 2, 3]` and `[4, 5, 6]`?",
+      "options": ["14", "21", "32", "36"],
+      "correct_answer": "32",
+      "explanation": "Dot product = 1*4 + 2*5 + 3*6 = 4 + 10 + 18 = 32."
+    },
+    {
+      "subject": "Mathematics",
+      "topic": "Linear Algebra",
+      "difficulty": "Easy",
+      "question_text": "If matrix A has shape (3, 4) and matrix B has shape (4, 2), what is the shape of A @ B?",
+      "options": ["(3, 2)", "(4, 4)", "(2, 3)", "(3, 4)"],
+      "correct_answer": "(3, 2)",
+      "explanation": "Multiplying a (m, k) matrix by a (k, n) matrix yields a (m, n) matrix, so (3, 4) @ (4, 2) -> (3, 2)."
+    },
+    {
+      "subject": "Mathematics",
+      "topic": "Linear Algebra",
+      "difficulty": "Medium",
+      "question_text": "A square matrix has an inverse if and only if its determinant is:",
+      "options": ["Equal to 0", "Non-zero", "Equal to 1", "Positive"],
+      "correct_answer": "Non-zero",
+      "explanation": "A square matrix is invertible (non-singular) if and only if det(A) != 0."
+    },
+    {
+      "subject": "Mathematics",
+      "topic": "Linear Algebra",
+      "difficulty": "Hard",
+      "question_text": "For any real matrix A of shape (m, n), what does Singular Value Decomposition (SVD) factor A into?",
+      "options": [
+        "A = U Sigma V^T where U and V are orthogonal and Sigma is diagonal with non-negative singular values",
+        "A = L U where both L and U are symmetric matrices",
+        "A = Q R where Q is diagonal and R is orthogonal",
+        "A = P D P^-1 where D always exists for non-square matrices"
+      ],
+      "correct_answer": "A = U Sigma V^T where U and V are orthogonal and Sigma is diagonal with non-negative singular values",
+      "explanation": "SVD exists for every real or complex matrix and decomposes A into orthogonal U (m x m), diagonal Sigma (m x n), and orthogonal V^T (n x n)."
+    },
+    {
+      "subject": "Mathematics",
+      "topic": "Calculus",
+      "difficulty": "Easy",
+      "question_text": "What is the derivative of `f(x) = 3x^2 + 5x - 7` with respect to x?",
+      "options": ["6x + 5", "3x + 5", "6x^2 + 5", "6x - 7"],
+      "correct_answer": "6x + 5",
+      "explanation": "Using the power rule: d/dx(3x^2) = 6x, d/dx(5x) = 5, and d/dx(-7) = 0."
+    },
+    {
+      "subject": "Mathematics",
+      "topic": "Calculus",
+      "difficulty": "Medium",
+      "question_text": "In multivariable calculus, in which direction does the gradient vector ∇f(x) point?",
+      "options": [
+        "Direction of steepest ascent of f",
+        "Direction of steepest descent of f",
+        "Tangent to the level set f(x) = c",
+        "Always toward the origin"
+      ],
+      "correct_answer": "Direction of steepest ascent of f",
+      "explanation": "The gradient points in the direction of maximum rate of increase of f; gradient descent moves in -∇f."
+    },
+    {
+      "subject": "Mathematics",
+      "topic": "Calculus",
+      "difficulty": "Medium",
+      "question_text": "Which calculus rule justifies backpropagation through composed neural network layers?",
+      "options": ["Chain rule", "L'Hopital's rule", "Mean value theorem", "Integration by parts"],
+      "correct_answer": "Chain rule",
+      "explanation": "Backpropagation applies the multivariable chain rule to compute gradients of loss with respect to earlier weights."
+    },
+    {
+      "subject": "Mathematics",
+      "topic": "Calculus",
+      "difficulty": "Hard",
+      "question_text": "What characterizes a local minimum of a twice-differentiable scalar function f(x) at a critical point where ∇f(x*) = 0?",
+      "options": [
+        "The Hessian matrix H(x*) is positive definite",
+        "The Hessian matrix H(x*) has determinant 0",
+        "The Jacobian matrix has all negative eigenvalues",
+        "The gradient norm equals 1"
+      ],
+      "correct_answer": "The Hessian matrix H(x*) is positive definite",
+      "explanation": "If ∇f(x*) = 0 and the Hessian is positive definite (all eigenvalues > 0), x* is a strict local minimum."
+    },
+    {
+      "subject": "Mathematics",
+      "topic": "Probability & Statistics",
+      "difficulty": "Easy",
+      "question_text": "If two fair coins are tossed independently, what is the probability of getting at least one head?",
+      "options": ["0.25", "0.50", "0.75", "1.00"],
+      "correct_answer": "0.75",
+      "explanation": "P(at least one head) = 1 - P(two tails) = 1 - (0.5 * 0.5) = 0.75."
+    },
+    {
+      "subject": "Mathematics",
+      "topic": "Probability & Statistics",
+      "difficulty": "Medium",
+      "question_text": "What does Bayes' theorem state for P(A | B) when P(B) > 0?",
+      "options": [
+        "P(B | A) * P(A) / P(B)",
+        "P(A) * P(B)",
+        "P(A | B) * P(B) / P(A)",
+        "P(A) + P(B) - P(A and B)"
+      ],
+      "correct_answer": "P(B | A) * P(A) / P(B)",
+      "explanation": "Bayes' theorem updates the prior P(A) using likelihood P(B | A) normalized by marginal evidence P(B)."
+    },
+    {
+      "subject": "Mathematics",
+      "topic": "Probability & Statistics",
+      "difficulty": "Medium",
+      "question_text": "If X and Y are independent random variables, what is Var(X + Y)?",
+      "options": ["Var(X) + Var(Y)", "Var(X) * Var(Y)", "sqrt(Var(X) + Var(Y))", "Var(X) - Var(Y)"],
+      "correct_answer": "Var(X) + Var(Y)",
+      "explanation": "For independent variables, Cov(X, Y) = 0, so Var(X + Y) = Var(X) + Var(Y)."
+    },
+    {
+      "subject": "Mathematics",
+      "topic": "Probability & Statistics",
+      "difficulty": "Hard",
+      "question_text": "What does KL divergence D_KL(P || Q) measure between two probability distributions P and Q?",
+      "options": [
+        "The expected excess surprise (bits/nats) when using Q to approximate true distribution P",
+        "A symmetric Euclidean distance between the means of P and Q",
+        "The Pearson correlation between P and Q",
+        "The variance of the joint distribution P * Q"
+      ],
+      "correct_answer": "The expected excess surprise (bits/nats) when using Q to approximate true distribution P",
+      "explanation": "KL divergence E_P[log(P/Q)] is asymmetric and non-negative, measuring information lost when Q approximates P."
+    },
+    {
+      "subject": "Mathematics",
+      "topic": "Discrete Mathematics",
+      "difficulty": "Easy",
+      "question_text": "How many subsets does a finite set with 4 elements have?",
+      "options": ["8", "12", "16", "24"],
+      "correct_answer": "16",
+      "explanation": "The power set of an n-element set contains 2^n subsets; 2^4 = 16."
+    },
+    {
+      "subject": "Mathematics",
+      "topic": "Discrete Mathematics",
+      "difficulty": "Medium",
+      "question_text": "In a simple undirected graph, the sum of degrees of all vertices equals:",
+      "options": [
+        "The number of vertices",
+        "Twice the number of edges",
+        "Half the number of edges",
+        "The chromatic number"
+      ],
+      "correct_answer": "Twice the number of edges",
+      "explanation": "By the Handshaking Lemma, each edge contributes 2 to the total sum of vertex degrees."
+    },
+    {
+      "subject": "Mathematics",
+      "topic": "Discrete Mathematics",
+      "difficulty": "Medium",
+      "question_text": "What is the negation of the quantified statement 'For all x, P(x) is true'?",
+      "options": [
+        "For all x, P(x) is false",
+        "There exists at least one x such that P(x) is false",
+        "There exists at least one x such that P(x) is true",
+        "P(x) is undefined"
+      ],
+      "correct_answer": "There exists at least one x such that P(x) is false",
+      "explanation": "By De Morgan's law for quantifiers, ~(∀x P(x)) is equivalent to ∃x ~P(x)."
+    },
+    {
+      "subject": "Mathematics",
+      "topic": "Discrete Mathematics",
+      "difficulty": "Hard",
+      "question_text": "Which condition guarantees that a connected undirected graph has an Eulerian circuit?",
+      "options": [
+        "Every vertex has even degree",
+        "Every vertex has odd degree",
+        "The graph has a Hamiltonian cycle",
+        "The graph is bipartite"
+      ],
+      "correct_answer": "Every vertex has even degree",
+      "explanation": "Euler's theorem states a connected graph has a closed Eulerian circuit iff every vertex has even degree."
+    },
+
+    {
+      "subject": "Machine Learning",
+      "topic": "Supervised Learning",
+      "difficulty": "Easy",
+      "question_text": "Which task is an example of supervised classification?",
+      "options": [
+        "Predicting house prices in dollars",
+        "Grouping news articles without labels",
+        "Predicting whether an email is spam or not spam",
+        "Reducing 100 features to 2 principal components"
+      ],
+      "correct_answer": "Predicting whether an email is spam or not spam",
+      "explanation": "Binary spam detection predicts discrete labeled categories, which is supervised classification."
+    },
+    {
+      "subject": "Machine Learning",
+      "topic": "Supervised Learning",
+      "difficulty": "Medium",
+      "question_text": "Why do Random Forests generally have lower variance than a single deep Decision Tree?",
+      "options": [
+        "They train only on the smallest 10% of features",
+        "They average predictions across many trees trained on bootstrap samples and random feature subsets",
+        "They enforce L1 regularization on leaf values",
+        "They require linear separability of the dataset"
+      ],
+      "correct_answer": "They average predictions across many trees trained on bootstrap samples and random feature subsets",
+      "explanation": "Bagging plus feature subsampling decorrelates trees, reducing variance when their predictions are aggregated."
+    },
+    {
+      "subject": "Machine Learning",
+      "topic": "Supervised Learning",
+      "difficulty": "Medium",
+      "question_text": "What does the margin in a hard-margin Support Vector Machine (SVM) represent?",
+      "options": [
+        "The distance between the separating hyperplane and the closest training points (support vectors)",
+        "The number of misclassified validation points",
+        "The learning rate decay factor",
+        "The depth of the decision boundary tree"
+      ],
+      "correct_answer": "The distance between the separating hyperplane and the closest training points (support vectors)",
+      "explanation": "SVMs maximize the geometric margin between the hyperplane and the nearest points from either class."
+    },
+    {
+      "subject": "Machine Learning",
+      "topic": "Supervised Learning",
+      "difficulty": "Hard",
+      "question_text": "In Gradient Boosting, what target does each newly added weak learner fit?",
+      "options": [
+        "The negative gradient (pseudo-residuals) of the loss function with respect to current predictions",
+        "The original unmodified class labels with random noise",
+        "The eigenvalues of the feature covariance matrix",
+        "Only the misclassified samples with equal weights"
+      ],
+      "correct_answer": "The negative gradient (pseudo-residuals) of the loss function with respect to current predictions",
+      "explanation": "Gradient boosting performs functional gradient descent by fitting each new tree to the negative gradient of the loss."
+    },
+    {
+      "subject": "Machine Learning",
+      "topic": "Unsupervised Learning",
+      "difficulty": "Easy",
+      "question_text": "What is the objective of K-Means clustering?",
+      "options": [
+        "Minimize within-cluster sum of squared distances to cluster centroids",
+        "Maximize classification accuracy on labeled targets",
+        "Find an optimal separating hyperplane",
+        "Predict future time-series values"
+      ],
+      "correct_answer": "Minimize within-cluster sum of squared distances to cluster centroids",
+      "explanation": "K-Means partitions data into K clusters by minimizing inertia (within-cluster sum of squares)."
+    },
+    {
+      "subject": "Machine Learning",
+      "topic": "Unsupervised Learning",
+      "difficulty": "Medium",
+      "question_text": "What do the principal components in PCA represent?",
+      "options": [
+        "Orthogonal directions capturing maximum variance in the data",
+        "The features with the smallest numerical magnitudes",
+        "Cluster centroids from hierarchical clustering",
+        "Non-linear manifold embeddings via t-SNE"
+      ],
+      "correct_answer": "Orthogonal directions capturing maximum variance in the data",
+      "explanation": "PCA finds orthogonal eigenvectors of the covariance matrix ordered by decreasing explained variance."
+    },
+    {
+      "subject": "Machine Learning",
+      "topic": "Unsupervised Learning",
+      "difficulty": "Medium",
+      "question_text": "Why is DBSCAN often preferred over K-Means for spatial clusters with noise?",
+      "options": [
+        "DBSCAN can discover arbitrarily shaped clusters and explicitly label outliers as noise without specifying K",
+        "DBSCAN always runs in O(1) time",
+        "DBSCAN requires labeled training examples",
+        "DBSCAN assumes every cluster is spherical"
+      ],
+      "correct_answer": "DBSCAN can discover arbitrarily shaped clusters and explicitly label outliers as noise without specifying K",
+      "explanation": "DBSCAN groups dense neighborhoods, handles non-convex shapes, and marks low-density points as noise."
+    },
+    {
+      "subject": "Machine Learning",
+      "topic": "Unsupervised Learning",
+      "difficulty": "Hard",
+      "question_text": "How does the Expectation-Maximization (EM) algorithm fit a Gaussian Mixture Model (GMM)?",
+      "options": [
+        "Alternating between computing posterior cluster responsibilities (E-step) and updating Gaussian parameters via weighted MLE (M-step)",
+        "Using backpropagation with cross-entropy against hard labels",
+        "Running single-linkage agglomerative clustering followed by PCA",
+        "Computing exact global optima via linear programming"
+      ],
+      "correct_answer": "Alternating between computing posterior cluster responsibilities (E-step) and updating Gaussian parameters via weighted MLE (M-step)",
+      "explanation": "EM iteratively estimates soft component responsibilities (E-step) and updates means, covariances, and mixing weights (M-step)."
+    },
+    {
+      "subject": "Machine Learning",
+      "topic": "Neural Networks",
+      "difficulty": "Easy",
+      "question_text": "What is the formula for the ReLU activation function?",
+      "options": ["max(0, x)", "1 / (1 + e^-x)", "tanh(x)", "x^2"],
+      "correct_answer": "max(0, x)",
+      "explanation": "Rectified Linear Unit (ReLU) outputs x when x > 0 and 0 otherwise."
+    },
+    {
+      "subject": "Machine Learning",
+      "topic": "Neural Networks",
+      "difficulty": "Medium",
+      "question_text": "Why does a multi-layer perceptron need non-linear activation functions between linear layers?",
+      "options": [
+        "Without non-linearities, stacked linear layers collapse into a single linear transformation",
+        "Linear activations cause integer overflow in PyTorch",
+        "Non-linearities eliminate the need for a loss function",
+        "Linear layers cannot accept floating-point inputs"
+      ],
+      "correct_answer": "Without non-linearities, stacked linear layers collapse into a single linear transformation",
+      "explanation": "A composition of affine transformations is still affine; non-linear activations enable universal function approximation."
+    },
+    {
+      "subject": "Machine Learning",
+      "topic": "Neural Networks",
+      "difficulty": "Medium",
+      "question_text": "What problem does Batch Normalization primarily mitigate during deep network training?",
+      "options": [
+        "Unstable layer activation distributions (internal covariate shift) and vanishing/exploding gradients",
+        "Insufficient disk storage for checkpoints",
+        "Missing class labels in unsupervised clustering",
+        "SQL injection in data pipelines"
+      ],
+      "correct_answer": "Unstable layer activation distributions (internal covariate shift) and vanishing/exploding gradients",
+      "explanation": "BatchNorm normalizes intermediate activations across mini-batches, stabilizing gradients and allowing higher learning rates."
+    },
+    {
+      "subject": "Machine Learning",
+      "topic": "Neural Networks",
+      "difficulty": "Hard",
+      "question_text": "In a Transformer's scaled dot-product attention, why is QK^T divided by sqrt(d_k) before softmax?",
+      "options": [
+        "To prevent large dot-product magnitudes from pushing softmax into regions with tiny gradients",
+        "To guarantee the attention matrix is strictly diagonal",
+        "To make attention complexity O(n) instead of O(n^2)",
+        "To convert logits into Euclidean distances"
+      ],
+      "correct_answer": "To prevent large dot-product magnitudes from pushing softmax into regions with tiny gradients",
+      "explanation": "As dimension d_k grows, dot products have variance proportional to d_k; scaling by 1/sqrt(d_k) keeps variance at 1 so softmax gradients stay healthy."
+    },
+    {
+      "subject": "Machine Learning",
+      "topic": "Model Evaluation & Regularization",
+      "difficulty": "Easy",
+      "question_text": "What happens when a model has very low training error but very high validation error?",
+      "options": ["Underfitting", "Overfitting", "Data normalization", "Convergence"],
+      "correct_answer": "Overfitting",
+      "explanation": "Memorizing training noise yields low training error but poor generalization on validation data (overfitting)."
+    },
+    {
+      "subject": "Machine Learning",
+      "topic": "Model Evaluation & Regularization",
+      "difficulty": "Medium",
+      "question_text": "Which metric is most informative for an imbalanced binary classifier where detecting rare positives is critical?",
+      "options": ["Raw accuracy", "Precision-Recall AUC / F1-score", "Mean Squared Error", "R-squared"],
+      "correct_answer": "Precision-Recall AUC / F1-score",
+      "explanation": "With heavy class imbalance, raw accuracy can look high by predicting only the majority class; F1 and PR-AUC focus on positive predictions."
+    },
+    {
+      "subject": "Machine Learning",
+      "topic": "Model Evaluation & Regularization",
+      "difficulty": "Medium",
+      "question_text": "How does L1 (Lasso) regularization differ from L2 (Ridge) regularization?",
+      "options": [
+        "L1 encourages sparse weights (driving some exactly to zero), whereas L2 shrinks weights smoothly toward zero",
+        "L1 squares the weights, whereas L2 takes their cube",
+        "L2 performs feature selection by setting weights to zero, whereas L1 never does",
+        "L1 only applies to unsupervised models"
+      ],
+      "correct_answer": "L1 encourages sparse weights (driving some exactly to zero), whereas L2 shrinks weights smoothly toward zero",
+      "explanation": "The L1 diamond constraint intersects axes at corners, promoting exact sparsity, while L2 shrinks weights proportionally."
+    },
+    {
+      "subject": "Machine Learning",
+      "topic": "Model Evaluation & Regularization",
+      "difficulty": "Hard",
+      "question_text": "Why must feature scaling (e.g., StandardScaler) be fit ONLY on the training fold inside k-fold cross-validation?",
+      "options": [
+        "Fitting on the full dataset leaks validation distribution statistics into training, biasing evaluation upward",
+        "StandardScaler throws a ValueError if applied to validation data",
+        "Cross-validation automatically deletes scaled features",
+        "Validation folds cannot contain negative numbers"
+      ],
+      "correct_answer": "Fitting on the full dataset leaks validation distribution statistics into training, biasing evaluation upward",
+      "explanation": "Computing mean/variance using validation samples causes data leakage and produces overly optimistic cross-validation scores."
+    },
+
+    {
+      "subject": "Computer Science",
+      "topic": "Algorithms & Complexity",
+      "difficulty": "Easy",
+      "question_text": "What is the worst-case time complexity of Binary Search on a sorted array of size n?",
+      "options": ["O(1)", "O(log n)", "O(n)", "O(n log n)"],
+      "correct_answer": "O(log n)",
+      "explanation": "Binary search halves the search interval at each comparison, taking at most O(log n) steps."
+    },
+    {
+      "subject": "Computer Science",
+      "topic": "Algorithms & Complexity",
+      "difficulty": "Medium",
+      "question_text": "Which sorting algorithm guarantees O(n log n) worst-case time complexity?",
+      "options": ["QuickSort (naive pivot)", "Insertion Sort", "Merge Sort", "Bubble Sort"],
+      "correct_answer": "Merge Sort",
+      "explanation": "Merge Sort always splits arrays in half and merges in linear time, guaranteeing O(n log n) even in the worst case."
+    },
+    {
+      "subject": "Computer Science",
+      "topic": "Algorithms & Complexity",
+      "difficulty": "Medium",
+      "question_text": "What two properties make a problem suitable for Dynamic Programming?",
+      "options": [
+        "Optimal substructure and overlapping subproblems",
+        "Non-deterministic choices and NP-completeness",
+        "Randomization and constant space",
+        "Negative cycles and greedy choice only"
+      ],
+      "correct_answer": "Optimal substructure and overlapping subproblems",
+      "explanation": "Dynamic programming stores solutions to repeated subproblems and builds global optima from optimal subproblem solutions."
+    },
+    {
+      "subject": "Computer Science",
+      "topic": "Algorithms & Complexity",
+      "difficulty": "Hard",
+      "question_text": "Using the Master Theorem, what is the asymptotic solution to T(n) = 2T(n/2) + n?",
+      "options": ["Theta(n)", "Theta(n log n)", "Theta(n^2)", "Theta(log n)"],
+      "correct_answer": "Theta(n log n)",
+      "explanation": "Here a=2, b=2, so n^(log_b a) = n^1 = f(n). By Master Theorem Case 2, T(n) = Theta(n log n)."
+    },
+    {
+      "subject": "Computer Science",
+      "topic": "Data Structures & Graphs",
+      "difficulty": "Easy",
+      "question_text": "Which data structure operates in Last-In, First-Out (LIFO) order?",
+      "options": ["Queue", "Stack", "Min-Heap", "Hash Table"],
+      "correct_answer": "Stack",
+      "explanation": "A stack pushes and pops elements from the top, following Last-In, First-Out (LIFO)."
+    },
+    {
+      "subject": "Computer Science",
+      "topic": "Data Structures & Graphs",
+      "difficulty": "Medium",
+      "question_text": "Which traversal guarantees finding the shortest path in terms of edge count in an unweighted graph?",
+      "options": ["Depth-First Search (DFS)", "Breadth-First Search (BFS)", "Pre-order traversal", "Topological sort"],
+      "correct_answer": "Breadth-First Search (BFS)",
+      "explanation": "BFS explores vertices level by level in non-decreasing distance from the source."
+    },
+    {
+      "subject": "Computer Science",
+      "topic": "Data Structures & Graphs",
+      "difficulty": "Medium",
+      "question_text": "Why does Dijkstra's shortest-path algorithm fail with negative edge weights?",
+      "options": [
+        "It greedily finalizes the closest unvisited node assuming path distances cannot decrease later",
+        "Priority queues cannot store negative integers",
+        "Adjacency lists only support positive weights",
+        "It requires the graph to be a binary tree"
+      ],
+      "correct_answer": "It greedily finalizes the closest unvisited node assuming path distances cannot decrease later",
+      "explanation": "A negative edge encountered later can create a shorter path to an already settled vertex, violating Dijkstra's greedy invariant."
+    },
+    {
+      "subject": "Computer Science",
+      "topic": "Data Structures & Graphs",
+      "difficulty": "Hard",
+      "question_text": "What is the amortized time per operation of Union-Find with path compression and union by rank?",
+      "options": ["O(log n)", "O(alpha(n)) (inverse Ackermann, effectively constant)", "O(sqrt(n))", "O(n)"],
+      "correct_answer": "O(alpha(n)) (inverse Ackermann, effectively constant)",
+      "explanation": "Combining union by rank/size with path compression gives O(alpha(n)) amortized time per operation."
+    },
+    {
+      "subject": "Computer Science",
+      "topic": "Operating Systems",
+      "difficulty": "Easy",
+      "question_text": "What is a process in an operating system?",
+      "options": [
+        "A static file stored on disk",
+        "An instance of a program in execution with its own address space and resources",
+        "A CPU hardware register",
+        "A network packet header"
+      ],
+      "correct_answer": "An instance of a program in execution with its own address space and resources",
+      "explanation": "A process is an active execution instance owning virtual memory, file descriptors, and execution state."
+    },
+    {
+      "subject": "Computer Science",
+      "topic": "Operating Systems",
+      "difficulty": "Medium",
+      "question_text": "Which of the following is NOT one of the four Coffman conditions required for deadlock?",
+      "options": ["Mutual exclusion", "Hold and wait", "Circular wait", "Preemptive scheduling"],
+      "correct_answer": "Preemptive scheduling",
+      "explanation": "The four Coffman deadlock conditions are Mutual Exclusion, Hold and Wait, No Preemption, and Circular Wait."
+    },
+    {
+      "subject": "Computer Science",
+      "topic": "Operating Systems",
+      "difficulty": "Medium",
+      "question_text": "What happens during a page fault in virtual memory?",
+      "options": [
+        "The OS traps to load the required memory page from backing store into a physical frame",
+        "The CPU immediately shuts down",
+        "All threads in the system are terminated",
+        "The disk is formatted"
+      ],
+      "correct_answer": "The OS traps to load the required memory page from backing store into a physical frame",
+      "explanation": "When a referenced virtual page is not mapped in RAM, the MMU triggers a page fault so the OS can fetch it and update the page table."
+    },
+    {
+      "subject": "Computer Science",
+      "topic": "Operating Systems",
+      "difficulty": "Hard",
+      "question_text": "What is 'thrashing' in a virtual memory operating system?",
+      "options": [
+        "Spending more time swapping pages between RAM and disk than executing instructions because working sets exceed physical memory",
+        "Overclocking CPU cache lines beyond thermal limits",
+        "Encrypting swap space on every context switch",
+        "Running two processes on separate CPU cores"
+      ],
+      "correct_answer": "Spending more time swapping pages between RAM and disk than executing instructions because working sets exceed physical memory",
+      "explanation": "Thrashing occurs when active processes constantly evict each other's needed pages, collapsing CPU utilization."
+    },
+    {
+      "subject": "Computer Science",
+      "topic": "Databases & SQL",
+      "difficulty": "Easy",
+      "question_text": "Which SQL clause filters rows after a `GROUP BY` aggregation?",
+      "options": ["WHERE", "HAVING", "ORDER BY", "DISTINCT"],
+      "correct_answer": "HAVING",
+      "explanation": "`WHERE` filters individual rows before grouping; `HAVING` filters grouped/aggregated results."
+    },
+    {
+      "subject": "Computer Science",
+      "topic": "Databases & SQL",
+      "difficulty": "Medium",
+      "question_text": "What does the 'I' in database ACID properties stand for?",
+      "options": ["Indexing", "Isolation", "Integrity", "Inheritance"],
+      "correct_answer": "Isolation",
+      "explanation": "ACID stands for Atomicity, Consistency, Isolation, and Durability."
+    },
+    {
+      "subject": "Computer Science",
+      "topic": "Databases & SQL",
+      "difficulty": "Medium",
+      "question_text": "Why should SQL queries use parameterized placeholders instead of string formatting?",
+      "options": [
+        "To prevent SQL injection attacks and allow query plan reuse",
+        "Because SQLite cannot parse double quotes",
+        "To disable primary key constraints",
+        "To bypass transaction locks"
+      ],
+      "correct_answer": "To prevent SQL injection attacks and allow query plan reuse",
+      "explanation": "Parameterized queries separate SQL code from user-supplied data, preventing SQL injection."
+    },
+    {
+      "subject": "Computer Science",
+      "topic": "Databases & SQL",
+      "difficulty": "Hard",
+      "question_text": "Why do B+ trees outperform standard binary search trees for disk-backed database indexes?",
+      "options": [
+        "High branching factor reduces tree height and disk I/Os, and leaf nodes are linked for fast range scans",
+        "B+ trees store every row in a single unsorted array",
+        "B+ trees never require node splits on insertion",
+        "B+ trees eliminate the need for primary keys"
+      ],
+      "correct_answer": "High branching factor reduces tree height and disk I/Os, and leaf nodes are linked for fast range scans",
+      "explanation": "B+ trees match disk block sizes with high fan-out (shallow height) and keep sequential keys linked in leaves for efficient range queries."
+    }
+  ]
+}
