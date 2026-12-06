@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import html
 import json
-import os
 import time
 from pathlib import Path
 from typing import Any
@@ -53,8 +52,6 @@ from services.authentication import (
     authenticate_student,
     change_password,
     get_student_profile,
-    has_admin_account,
-    register_admin_account,
     register_student,
     update_student_profile,
 )
@@ -234,6 +231,11 @@ def _logout() -> None:
 # 1. AUTHENTICATION & ACCESS PAGE
 # ==============================================================================
 def render_auth_page() -> None:
+    """Render public student access and a separately hidden admin sign-in route.
+
+    Admin registration is intentionally not offered on the public page. An
+    existing admin account signs in at the app URL with ?admin=login.
+    """
     st.markdown(
         """
         <div class="al-hero">
@@ -244,8 +246,8 @@ def render_auth_page() -> None:
         unsafe_allow_html=True,
     )
 
-    tab_login, tab_register, tab_admin = st.tabs(
-        ["🔐 Student Sign In", "📝 Student Registration", "🛠️ Developer / Admin Console"]
+    tab_login, tab_register = st.tabs(
+        ["🔐 Student Sign In", "📝 Student Registration"]
     )
 
     with tab_login:
@@ -257,8 +259,8 @@ def render_auth_page() -> None:
             if submitted:
                 try:
                     user = authenticate_student(identifier, password)
-                    if user["role"] != "student":
-                        st.error("This is an admin account. Please sign in under Developer / Admin Console.")
+                    if user.get("role") != "student":
+                        st.error("This is an administrator account. Use the private admin sign-in address.")
                     else:
                         st.session_state["user"] = user
                         st.session_state["student_page"] = "Home Dashboard"
@@ -304,65 +306,27 @@ def render_auth_page() -> None:
                     except AuthError as exc:
                         st.error(str(exc))
 
-    with tab_admin:
-        st.subheader("Developer / Admin Console Access")
-        st.info(
-            "Developer pages (RL training, algorithm comparison, question bank management, "
-            "and aggregate statistics) are separated from student learning pages."
-        )
-        admin_mode = st.radio(
-            "Action",
-            ["Sign In as Developer/Admin", "Register Developer/Admin Account"],
-            horizontal=True,
-        )
-        if admin_mode == "Sign In as Developer/Admin":
-            with st.form("admin_login_form"):
-                adm_user = st.text_input("Admin Username or Email")
-                adm_pass = st.text_input("Admin Password", type="password")
-                adm_submit = st.form_submit_button("Enter Developer Console", type="primary")
-                if adm_submit:
-                    try:
-                        user = authenticate_student(adm_user, adm_pass)
-                        if user["role"] != "admin":
-                            st.error("Student accounts cannot access the Developer / Admin Console.")
-                        else:
-                            st.session_state["user"] = user
-                            st.session_state["admin_page"] = "Student Statistics"
-                            st.rerun()
-                    except AuthError as exc:
-                        st.error(str(exc))
-        else:
-            admin_exists = has_admin_account()
-            key_configured = bool(os.environ.get("ADAPTIVELEARN_ADMIN_KEY"))
-            if admin_exists and not key_configured:
-                st.warning(
-                    "An administrator account already exists. To prevent unauthorized elevation, "
-                    "set the `ADAPTIVELEARN_ADMIN_KEY` environment variable before creating another admin."
-                )
-            with st.form("admin_register_form"):
-                a_username = st.text_input("Admin Username", placeholder="dev_admin")
-                a_name = st.text_input("Full Name", placeholder="Lead ML Engineer")
-                a_email = st.text_input("Email", placeholder="admin@adaptivelearn.local")
-                a_pass = st.text_input("Password (min 6 chars)", type="password")
-                a_setup_key = st.text_input(
-                    "Admin Setup Key (required if ADAPTIVELEARN_ADMIN_KEY is set)",
-                    type="password",
-                )
-                a_submit = st.form_submit_button("Create Admin Account", type="primary")
-                if a_submit:
-                    try:
-                        user = register_admin_account(
-                            username=a_username,
-                            full_name=a_name,
-                            email=a_email,
-                            password=a_pass,
-                            setup_key=a_setup_key,
-                        )
+    # The admin form is not shown on the ordinary registration/login page.
+    # It is rendered only at the separate URL ending in ?admin=login.
+    if st.query_params.get("admin") == "login":
+        st.divider()
+        st.subheader("Administrator Sign In")
+        st.caption("This sign-in accepts existing administrator accounts only.")
+        with st.form("private_admin_login_form"):
+            adm_user = st.text_input("Admin Username or Email")
+            adm_pass = st.text_input("Admin Password", type="password")
+            adm_submit = st.form_submit_button("Sign In to Admin Console", type="primary")
+            if adm_submit:
+                try:
+                    user = authenticate_student(adm_user, adm_pass)
+                    if user.get("role") != "admin":
+                        st.error("Access denied. This account is not an administrator.")
+                    else:
                         st.session_state["user"] = user
                         st.session_state["admin_page"] = "Student Statistics"
                         st.rerun()
-                    except AuthError as exc:
-                        st.error(str(exc))
+                except AuthError as exc:
+                    st.error(str(exc))
 
 
 # ==============================================================================
@@ -1308,6 +1272,13 @@ def main() -> None:
         render_auth_page()
         return
 
+    # The role comes from the authenticated database record, never from a
+    # registration form or a user-editable page selection.
+    if user.get("role") not in {"student", "admin"}:
+        st.error("Access denied: this account has no valid application role.")
+        _logout()
+        st.stop()
+
     with st.sidebar:
         st.markdown("### 🎓 AdaptiveLearn AI")
         st.caption(f"Signed in as **{user['full_name']}** (`{user['role']}`)")
@@ -1332,7 +1303,7 @@ def main() -> None:
             )
             chosen = st.radio("Student Navigation", student_pages, index=current_idx)
             st.session_state["student_page"] = chosen
-        else:
+        elif user["role"] == "admin":
             admin_pages = [
                 "Student Statistics",
                 "Question Bank Overview",
@@ -1375,7 +1346,7 @@ def main() -> None:
             render_learning_history(user)
         elif page == "Student Profile":
             render_student_profile(user)
-    else:
+    elif user["role"] == "admin":
         page = st.session_state["admin_page"]
         if page == "Student Statistics":
             render_admin_student_stats()
